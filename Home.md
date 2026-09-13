@@ -3,8 +3,8 @@
 **v1.x.x**
 
 - [1.1. Introduction](overview.md)
-- [1.2. Core](src_code.md)
-- [1.2.1. Source code](core.md)
+- [1.2. Core](core.md)
+- [1.2.1. Source code](src_code.md)
 - [1.3. Modification](modification.md)
 
 > Author: **_Rediska4445_**    
