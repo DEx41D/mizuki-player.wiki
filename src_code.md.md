@@ -24,13 +24,33 @@ Manager classes (such as `Controller`) are also typically named according to the
 - **Service:** Something that acts as a utility or helper class.
 - **Processor:** Similar to a `Controller`, but authorized to handle low-level logic.
 
+The naming of various files, packages, or any other objects must adhere to a standard naming convention (e.g., CamelCase, snake_case):
+
+* Classes <b><u>must</u></b> be named using CamelCase, starting with an uppercase letter.
+* Packages <b><u>must</u></b> be named using CamelCase, starting with a lowercase letter.
+* Other files <b><u>must</u></b> be named according to the conventions used by the developers of the technology itself.
+
+> [!TIP]
+> Certain specific names may differ for the sake of convenience.
+
+> [!NOTE]
+> In some packages, names may deviate from standard naming conventions. This has not been changed for historical reasons (legacy code support).
+
 ### Package Internals
 
 Each package can contain nested packages. Package internals cannot mix logic types; for instance, a component related to network processing cannot reside within the UI package (graphics and external interface).
 
 Components from one package may use components from others (all connections are permitted).
 
-## Package `rf` Architecture
+## Section 1. Package Architecture
+
+This section presents diagrams and a description of the project's package architecture. This section deals exclusively with packages.
+
+> [!NOTE]
+> In the subsequent description of the packages, they will be listed in order of priority and importance.
+
+The following list presents an overview of internal package architectures (1).
+## 1.1. Package `rf` Architecture
 
 This is the root package containing all the application components.    
 The package architecture is represented by the following diagram:
@@ -49,12 +69,15 @@ graph TD
 
 Definitions of existing packages:
 
-* ebanina: A package containing the application's core logic. It houses low-level components (audio player, playlist, metadata, etc.). This package contains components that utilize components from other packages.
-* File: A package containing components for file system operations.
-* Network: A package containing components for network operations.
+* ebanina: A package containing the application's core logic. It houses low-level components (audio player, playlist, metadata, etc.). This package contains components that utilize components from other packages;
+* File: A package containing components for file system operations;
+* Network: A package containing components for network operations;
 * UI (User Interface): A package containing components for the graphical user interface.
 
-## Package `ebanina` Architecture
+## 1.1.1. Package `ebanina` Architecture
+
+>[!WARNING]
+> The name `ebanina` (which might appear somewhere in the project) doesn't mean anything.
 
 This package contains all the necessary "scaffolding" and the components that make up the application's entire logic. You could say it is the "filling" of the application.    
 The package architecture is represented by the following diagram:
@@ -68,6 +91,110 @@ graph TD
 
 Definitions of existing packages:
 
-* KeyBindings: A package containing everything related to hotkeys in the application.
-* Player: A package containing everything related to music and audio playback.
+* KeyBindings: A package containing everything related to hotkeys in the application;
+* Player: A package containing everything related to music and audio playback;
 * Profiler: A package for debugging information.
+
+## 1.1.2. Package `ui` Architecture
+
+This package contains all the necessary graphical components.   
+The package architecture is represented by the following diagram:
+
+```mermaid
+graph TD
+    ui --> editors
+    ui --> ui
+```
+
+Definitions of existing packages:
+
+* Editor: A package containing editor classes (see the section on editors);
+* UI: A package containing the necessary classes and utility classes for working with graphics.
+
+## 1.1.2.1 Package `info` Architecture
+
+This package contains all the necessary graphical components for info editors.   
+The package does not contain any internal packages.
+
+## 1.1.2.2 Package `metadata` Architecture
+
+This package contains all the necessary graphical components for metadata editors.   
+The package architecture is represented by the following diagram:
+
+```mermaid
+graph TD
+    metadata --> track
+    metadata --> playlist
+```
+
+Definitions of existing packages:
+
+* Track: A package containing editor classes (see the section on editors) for tracks;
+* Playlist: A package containing editor classes (see the section on editors) for playlists;
+
+## 1.1.2.3 Package `network` Architecture
+
+This package contains all the necessary network-working components.   
+The package does not contain any internal packages.
+
+## 1.1.2.4 Package `player` Architecture
+
+This package contains all the necessary player components.   
+The package architecture is represented by the following diagram:
+
+```mermaid
+graph TD
+    tabs --> audioeffects
+    tabs --> audioplugins
+    tabs --> automation
+    tabs --> settings
+```
+
+Definitions of existing packages:
+
+* audioeffects: A package containing components for audioeffects tab;
+* audioplugins: A package containing components for audiopluginstab;
+* automation: A package containing components for automation;
+* settings: A package containing components for settings;
+
+## 1.1.2.5 Package `settings` Architecture
+
+This package contains all the necessary settings components.   
+The package does not contain any internal packages.
+
+## 1.1.2.6 Package `tags` Architecture
+
+This package contains all the necessary tags components.   
+The package does not contain any internal packages.
+
+## 1.1.2.7 Package `tags` Architecture
+
+This package contains all the necessary graphical components for tags editors.   
+The package architecture is represented by the following diagram:
+
+```mermaid
+graph TD
+    tags --> track
+    tags --> playlist
+```
+
+Definitions of existing packages:
+
+* Track: A package containing editor classes (see the section on editors) for tracks;
+* Playlist: A package containing editor classes (see the section on editors) for playlists;
+
+## 1.1.2.8 Package `statistics` Architecture
+
+This package contains all the necessary graphical components for statistics editors.   
+The package architecture is represented by the following diagram:
+
+```mermaid
+graph TD
+    tags --> track
+    tags --> playlist
+```
+
+Definitions of existing packages:
+
+* Track: A package containing editor classes (see the section on editors) for tracks;
+* Playlist: A package containing editor classes (see the section on editors) for playlists;
