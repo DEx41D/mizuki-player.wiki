@@ -103,7 +103,7 @@ The package architecture is represented by the following diagram:
 ```mermaid
 graph TD
     ui --> editors
-    ui --> ui
+    ui --> t_ui
 ```
 
 Definitions of existing packages:
